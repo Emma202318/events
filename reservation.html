@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Mon Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo-container">
+                <img src="imag/logo.jpeg" alt="Logo de l'Agence" class="logo-img">
+
+                <span class="company-name">Emma_Events</span>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="a_propos.html">À Propos</a></li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Galerie</a>
+                        <div class="dropdown-content">
+                            <a href="galerie_images.html">Photos</a>
+                            <a href="galerie_videos.html">Vidéos</a>
+                        </div>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reservation.html">Réservation</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container reservation-page">
+        <h2>Réserver Votre Événement avec Emma_Events</h2>
+        <p>Remplissez ce formulaire pour nous donner un maximum de détails sur l'événement de vos rêves. Nous vous recontacterons dans les 24 heures pour finaliser les préparatifs.</p>
+
+        <form action="reservation.php" method="POST" class="reservation-form">
+
+            <fieldset>
+                <legend>Vos Coordonnées</legend>
+                <div class="form-group">
+                    <label for="nom">Nom  :</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="nom">Prénom :</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail :</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telephone">Téléphone :</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Détails de l'Événement</legend>
+                <div class="form-group">
+                    <label for="type_event">Type d'Événement :</label>
+                    <select id="type_event" name="type_event" required>
+                        <option value=""> Sélectionnez un type </option>
+                        <option value="mariage">Mariage</option>
+                        <option value="anniversaire">Anniversaire / Fête privée</option>
+                        <option value="corporate">Événement Corporate (Lancement produit, Gala)</option>
+                        <option value="seminaire">Séminaire / Conférence</option>
+                        <option value="FestiChill">FestiChil / Divertissement</option>
+                        <option value="WeLove Eya">WeLove Eya/ Evènement culturelle</option>
+                        <option value="autre">Autre (précisez dans le message)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_event">Date souhaitée :</label>
+                    <input type="date" id="date_event" name="date_event" required>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="nb_invites">Nombre d'invités estimé :</label>
+                    <input type="number" id="nb_invites" name="nb_invites" min="10" placeholder="Minimum 10" required>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label>Service principal requis (Choisissez-en un seul) :</label>
+                <div class="radio-group">
+                    <input type="radio" id="traiteur" name="service_requis" value="traiteur" required> <label for="traiteur">Service Traiteur</label><br>
+                    <input type="radio" id="dj" name="service_requis" value="dj"> <label for="dj">DJ / Animation Musicale</label><br>
+                    <input type="radio" id="lieu" name="service_requis" value="lieu"> <label for="lieu">Recherche et Gestion de Lieu</label><br>
+                    <input type="radio" id="decor" name="service_requis" value="decor"> <label for="decor">Décoration & Ambiance</label><br>
+                    <input type="radio" id="gestion_complete" name="service_requis" value="gestion_complete"> <label for="gestion_complete">Gestion Complète (Tous services)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Votre Message (Décrivez votre vision, budget estimé, et toute autre information pertinente) :</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Envoyer la Demande de Réservation">
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

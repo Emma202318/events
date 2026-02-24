@@ -1,0 +1,962 @@
+/* ========================================================= */
+/* styles.css : Styles Globaux et Structure de la Page       */
+/* ========================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Conteneur principal pour centrer le contenu de la page */
+.container {
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================================== */
+/* 1. Styles de l'En-tête (Header & Nav) */
+/* ==================================== */
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 1em 0; 
+}
+
+/* Conteneur Flexbox pour aligner logo/nom et navigation */
+.header-content {
+    display: flex;
+    justify-content: space-between; /* Espace le logo/nom et la navigation */
+    align-items: center; /* Centre verticalement les éléments */
+    max-width: 1100px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* LOGO ET NOM D'ENTREPRISE */
+.logo-container {
+    text-decoration: none;
+    flex-shrink: 0; /* Empêche le logo de rétrécir */
+    display: flex;
+    align-items: center; 
+    gap: 10px; 
+}
+
+.logo-img {
+    height: 50px; 
+    width: auto;
+    display: block;
+}
+
+.company-name {
+    color: white; 
+    font-size: 1.5em; 
+    font-weight: bold;
+    text-transform: uppercase; 
+    line-height: 1.2; 
+}
+
+/* NAVIGATION PRINCIPALE */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: right; 
+}
+
+nav ul li {
+    /* CLÉ : Aligne tous les liens horizontalement */
+    display: inline-block; 
+    margin: 0 15px;
+}
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 0;
+    display: block; /* Nécessaire pour les liens de dropdown */
+}
+
+/* ==================================== */
+/* 2. Styles pour le Menu Déroulant (Dropdown) */
+/* ==================================== */
+
+.dropdown {
+    position: relative; 
+    /* display: inline-block est hérité de nav ul li */
+}
+
+/* Contenu du menu déroulant (les sous-liens) */
+.dropdown-content {
+    /* CLÉ : Masque le menu par défaut */
+    display: none; 
+    
+    position: absolute;
+    background-color: #f9f9f9; 
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 10; 
+    padding-top: 5px;
+    
+    /* Centrage sous le lien parent */
+    left: 50%; 
+    transform: translateX(-50%);
+    border-radius: 0 0 4px 4px;
+}
+
+/* Styles pour les liens à l'intérieur du menu déroulant */
+.dropdown-content a {
+    color: #333; 
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: normal;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd; 
+    color: #333;
+}
+
+/* ACTION CLÉ : Révèle le menu lorsque la souris survole l'élément parent */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ======================================= */
+/* 3. Styles de la Section Hero (Split)    */
+/* ======================================= */
+
+.hero {
+    padding: 40px 20px;
+}
+
+.split {
+    display: flex;
+    align-items: center; 
+    gap: 40px; 
+}
+
+.text-content, .image-content {
+    flex: 1; 
+    min-width: 0;
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.couleur-speciale {
+    color: #e67e22; 
+    font-weight: bold; 
+}
+
+/* Bouton de Réservation */
+.button-reserve {
+    display: inline-block;
+    background-color: #e67e22; 
+    color: white;
+    padding: 15px 30px;
+    margin-top: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.button-reserve:hover {
+    background-color: #d35400;
+}
+
+/* ======================================= */
+/* 4. Styles des Sections Secondaires      */
+/* ======================================= */
+
+.secondary-section {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid #ddd;
+    margin-top: 0;
+}
+
+.performance-section {
+    background-color: #ecf0f1;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item .number {
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #3498db; 
+    margin-bottom: 5px;
+}
+
+.performance-text {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Bouton "En savoir plus" */
+.button-more {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.button-more:hover {
+    background-color: #2980b9;
+}
+
+/* ======================================= */
+/* 5. Responsive Design (Moblie & Tablettes) */
+/* ======================================= */
+
+@media (max-width: 768px) {
+    
+    /* En-tête Mobile : empile les éléments */
+    .header-content {
+        flex-direction: column; 
+        text-align: center;
+        padding-top: 10px;
+    }
+
+    .logo-container {
+        flex-direction: column; 
+        gap: 0; 
+        margin-bottom: 10px;
+    }
+    
+    .company-name {
+        font-size: 1.2em;
+    }
+
+    nav ul {
+        text-align: center;
+        padding-bottom: 10px;
+    }
+
+    /* Menu Déroulant Mobile : s'affiche en colonne sous le lien principal */
+    nav ul li {
+        display: block; /* Les liens s'empilent verticalement */
+        margin: 5px 0;
+    }
+    .dropdown {
+        display: block; 
+        width: 100%; 
+    }
+    .dropdown-content {
+        position: static; /* Supprime le positionnement absolu */
+        width: 100%;
+        box-shadow: none;
+        background-color: #444; /* S'intègre mieux à l'en-tête */
+    }
+    .dropdown-content a {
+        color: white; 
+        text-align: center;
+        padding: 8px 16px;
+    }
+    .dropdown-content a:hover {
+        background-color: #555;
+    }
+    
+    /* Section Split : devient une colonne unique */
+    .split {
+        flex-direction: column; 
+    }
+    
+    /* Section Performances : devient une colonne unique */
+    .stats {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+/* ======================================= */
+/* Styles de la Grille d'Aperçu (Preview Grid) */
+/* ======================================= */
+
+.preview-grid {
+    /* Utilise Flexbox pour aligner les images horizontalement */
+    display: flex;
+    /* Centre les images au milieu du conteneur parent */
+    justify-content: center;
+    /* Espace uniforme entre les images */
+    gap: 20px; 
+    /* Ajoute une marge au-dessus et en dessous de la grille */
+    margin: 30px 0;
+    /* Permet aux éléments de passer à la ligne sur les petits écrans */
+    flex-wrap: wrap; 
+}
+
+.preview-grid img {
+    /* Définit une largeur maximale pour éviter qu'elles ne soient trop grandes */
+    max-width: 300px; 
+    /* Assure qu'elles prennent une portion égale de l'espace sur les grands écrans */
+    flex-grow: 1;
+    /* Définit une hauteur fixe pour que toutes les images aient la même taille */
+    height: 180px; 
+    /* CLÉ : Assure que l'image couvre l'espace sans être étirée (coupée si nécessaire) */
+    object-fit: cover; 
+    /* Arrondit légèrement les coins pour une meilleure esthétique */
+    border-radius: 8px;
+    /* Ajoute une légère ombre pour faire ressortir l'image */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Transition pour un effet de survol agréable */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Effet au survol (hover) */
+.preview-grid img:hover {
+    /* Agrandit légèrement l'image au survol */
+    transform: scale(1.05);
+    /* Assombrit légèrement l'ombre */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive pour les petits écrans */
+@media (max-width: 600px) {
+    .preview-grid {
+        /* Alignement à gauche sur les petits écrans pour un meilleur flux vertical */
+        justify-content: flex-start;
+        /* Ajoute un peu de marge intérieure pour éviter que les images ne touchent les bords */
+        padding: 0 10px;
+        gap: 15px;
+    }
+    
+    .preview-grid img {
+        /* Sur mobile, chaque image prend la moitié de la largeur du conteneur */
+        flex-basis: calc(50% - 15px); 
+        /* Diminue légèrement la hauteur pour gagner de l'espace */
+        height: 150px; 
+    }
+}
+
+/* ======================================= */
+/* Styles de la Section Canaux de Communication (Social) */
+/* ======================================= */
+
+.social-section {
+    padding: 30px 20px;
+    margin: 20px auto;
+    /* Styles pour encadrer cette section si elle est en dehors d'un conteneur principal */
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.social-section h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Conteneur de chaque élément (icône + lien) */
+.social-item {
+    display: flex; /* Active Flexbox pour aligner les éléments sur une ligne */
+    align-items: center; /* Centre verticalement l'icône avec le texte */
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    max-width: 500px; /* Limite la largeur pour centrer les blocs */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Style des icônes des réseaux sociaux */
+.social-img {
+    width: 150px; 
+    height: auto; 
+    object-fit: contain; /* Assure que l'image s'affiche correctement sans coupure */
+    margin-right: 15px; /* Espace entre l'icône et le texte */
+    flex-shrink: 0; /* Empêche l'icône de rétrécir sur les petits écrans */
+}
+
+/* Style des liens de contact */
+.link-text {
+    color: #3498db; /* Couleur bleue pour les liens pour attirer l'attention */
+    text-decoration: none;
+    transition: color 0.3s, text-decoration 0.3s;
+    /* Permet au texte de s'enrouler si nécessaire */
+    word-wrap: break-word; 
+    flex-grow: 1; /* Permet au lien de prendre l'espace restant */
+}
+
+.link-text:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+
+
+/* ======================================= */
+/* Styles de la Page de Réservation        */
+/* ======================================= */
+
+.reservation-page {
+    /* La classe container dans votre HTML gère déjà la largeur max */
+    padding: 40px 20px;
+}
+
+.reservation-page h2, .reservation-page p {
+    text-align: center;
+}
+
+.reservation-form {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Fieldsets et Groupes de Formulaire --- */
+
+/* Styles des sections de champs (fieldset) */
+fieldset {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 6px;
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #e67e22; /* Couleur d'accentuation */
+    padding: 0 10px;
+}
+
+/* Styles des groupes d'éléments (champs + label) */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- Champs de Saisie (Input, Select, Textarea) --- */
+
+.reservation-form input[type="text"],
+.reservation-form input[type="email"],
+.reservation-form input[type="tel"],
+.reservation-form input[type="date"],
+.reservation-form input[type="number"],
+.reservation-form select,
+.reservation-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Assure que le padding n'augmente pas la largeur */
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    border-color: #e67e22; /* Mise en évidence au focus */
+    outline: none;
+}
+
+/* --- Styles spécifiques aux Boutons Radio --- */
+
+.radio-group {
+    /* Utilise Flexbox pour aligner les options de manière plus compacte si possible */
+    display: flex;
+    flex-direction: column; /* Aligne les options verticalement */
+    gap: 10px; /* Espace entre chaque ligne de radio */
+    margin-top: 10px;
+}
+
+.radio-group label {
+    display: inline; /* Permet au texte d'être à côté du bouton radio */
+    font-weight: normal;
+    margin-left: 5px; /* Petit espace entre le bouton radio et son texte */
+}
+
+/* Le bouton radio lui-même (ajuste la taille et l'alignement vertical) */
+.radio-group input[type="radio"] {
+    width: auto;
+    height: auto;
+    /* Aligne le bouton radio au milieu du texte */
+    vertical-align: middle; 
+}
+
+
+/* --- Bouton d'Envoi --- */
+
+.reservation-form input[type="submit"] {
+    background-color: #e67e22;
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.reservation-form input[type="submit"]:hover {
+    background-color: #d35400;
+}
+
+
+/* ======================================= */
+/* Responsive Design pour le Formulaire    */
+/* ======================================= */
+
+@media (max-width: 600px) {
+    .reservation-form {
+        padding: 15px;
+    }
+    
+    .reservation-form input[type="submit"] {
+        padding: 12px 10px;
+    }
+    
+    /* Le 'half-width' dans le HTML n'est pas nécessaire sur mobile car tout est en colonne */
+    .form-group.half-width {
+        width: 100%;
+    }
+}
+
+
+/* ======================================= */
+/* Styles du Titre et de l'Introduction    */
+/* ======================================= */
+
+/* Styles pour le conteneur principal (assurez-vous que cette classe est déjà définie
+   pour centrer et limiter la largeur du contenu sur la page) */
+   .container {
+    /* Propriétés générales du conteneur (exemple, si non définies ailleurs) */
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white; 
+}
+
+/* Style du titre h2 "Contactez-nous" */
+.container h2 {
+    text-align: center; /* Centre le titre */
+    color: #333; /* Couleur de texte foncée */
+    font-size: 2.2em; /* Taille de police importante */
+    margin-bottom: 10px; /* Espace après le titre */
+}
+
+/* Style du paragraphe d'introduction */
+.container p {
+    text-align: center; /* Centre le texte du paragraphe */
+    color: #555; /* Couleur de texte légèrement plus claire */
+    line-height: 1.6; /* Améliore la lisibilité du texte long */
+    margin-bottom: 30px; /* Espace après le paragraphe avant la prochaine section */
+    /* Limite la largeur du paragraphe pour qu'il ne soit pas trop long sur les grands écrans */
+    max-width: 700px; 
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ======================================= */
+/* Styles de la Section des Valeurs        */
+/* ======================================= */
+
+h3 {
+    text-align: center;
+    color: #333;
+    font-size: 1.6em;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e67e22; /* Ligne de séparation sous le titre */
+    display: inline-block; /* Permet à la bordure de s'ajuster au texte */
+    padding-bottom: 5px;
+    /* Centrer le bloc h3 dans son conteneur */
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.values-list {
+    list-style: none; /* Retire les puces par défaut */
+    padding: 0;
+    margin: 20px 0 40px 0;
+    
+    /* Utilise Flexbox pour aligner les éléments horizontalement (optionnel mais moderne) */
+    display: flex;
+    justify-content: space-around; /* Distribue l'espace entre les éléments */
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si l'écran est trop petit */
+    gap: 20px; /* Espace entre les éléments */
+}
+
+.values-list li {
+    background-color: #f0f0f0; /* Fond légèrement gris pour chaque valeur */
+    padding: 15px 20px;
+    border-radius: 8px;
+    flex-basis: calc(50% - 20px); /* Chaque élément prend environ la moitié de la largeur sur desktop */
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.3s;
+    font-size: 1.1em;
+}
+
+.values-list li:hover {
+    background-color: #e67e22; /* Changement de couleur au survol */
+    color: white;
+    transform: translateY(-5px); /* Léger effet 3D */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.values-list li strong {
+    /* Style pour les mots clés (Innovation, Qualité, etc.) */
+    color: #333; /* Reste sombre par défaut */
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+.values-list li:hover strong {
+    color: white; /* Le mot clé devient blanc au survol */
+}
+
+/* Responsive pour mobile: les valeurs s'empilent */
+@media (max-width: 600px) {
+    .values-list {
+        flex-direction: column; /* Les éléments s'empilent verticalement */
+        align-items: center;
+    }
+    .values-list li {
+        flex-basis: 90%; /* Prend presque toute la largeur disponible */
+    }
+}
+
+
+/* ======================================= */
+/* Styles de la Page d'Introduction Galerie */
+/* ======================================= */
+
+.gallery-intro-page h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.gallery-intro-page .intro-text {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    color: #555;
+}
+
+/* Grille de sélection des galeries (2 colonnes) */
+.gallery-selection-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+/* Styles pour chaque carte (lien) de galerie */
+.gallery-card {
+    display: block;
+    text-decoration: none;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex-basis: 45%; /* Donne une largeur fixe dans le conteneur */
+    max-width: 400px; 
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px); /* Léger effet de soulèvement au survol */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-card .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Assure que l'image couvre la zone */
+    display: block;
+}
+
+.gallery-card .card-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.gallery-card h2 {
+    color: #e67e22; /* Couleur principale */
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.gallery-card p {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.button-link {
+    display: inline-block;
+    color: #3498db; 
+    font-weight: bold;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+.gallery-card:hover .button-link {
+    border-bottom: 2px solid #3498db;
+}
+
+/* Responsive: les cartes s'empilent sur mobile */
+@media (max-width: 768px) {
+    .gallery-selection-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .gallery-card {
+        flex-basis: 90%; /* Prend presque toute la largeur disponible */
+        margin-bottom: 20px;
+    }
+}
+
+/* ======================================= */
+/* Styles Spécifiques à l'Aperçu Vidéo     */
+/* ======================================= */
+
+.gallery-card .card-video {
+    width: 100%;
+    height: 200px;
+    /* CLÉ : Assure que la vidéo couvre toute la zone sans être étirée */
+    object-fit: cover; 
+    display: block;
+}
+
+
+/* ======================================= */
+/* Styles de la Page Galerie Photos        */
+/* ======================================= */
+
+.gallery-page {
+    /* Assurez-vous que la classe .container est déjà définie */
+    padding: 40px 20px;
+}
+
+.gallery-page h1, .gallery-page p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+.gallery-page h1 {
+    font-size: 2.5em;
+    color: #e67e22; /* Couleur d'accentuation */
+}
+.gallery-page p {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Grille des Médias --- */
+
+.media-grid {
+    display: grid;
+    /* CLÉ : Crée une grille auto-ajustable de 3 colonnes (min 300px chacune) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.media-item {
+    position: relative; /* Nécessaire pour positionner l'overlay */
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.media-item:hover {
+    transform: scale(1.03); /* Léger zoom au survol */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Images dans la grille */
+.media-item img {
+    width: 100%;
+    height: 250px; /* Hauteur fixe pour l'uniformité visuelle */
+    object-fit: cover; /* Assure que l'image couvre bien l'espace sans être déformée */
+    display: block;
+}
+
+/* --- Overlay (Titre au survol) --- */
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    background-color: rgba(230, 126, 34, 0.8); /* Couleur d'accentuation semi-transparente */
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    /* CLÉ : Masque l'overlay par défaut en le décalant vers le bas */
+    transform: translateY(100%); 
+    transition: transform 0.3s ease-out;
+}
+
+.media-item:hover .overlay {
+    /* CLÉ : Révèle l'overlay en le ramenant à sa position */
+    transform: translateY(0);
+}
+
+/* --- Responsive pour Mobile --- */
+
+@media (max-width: 600px) {
+    .media-grid {
+        /* Passe à une seule colonne sur les petits écrans */
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    .media-item img {
+        height: 200px; 
+    }
+}
+
+
+/* ======================================= */
+/* Styles de la Page Galerie Vidéos        */
+/* ======================================= */
+
+.gallery-page {
+    /* La classe .container gère déjà la largeur max */
+    padding: 40px 20px;
+}
+
+.gallery-page h1, .gallery-page p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+.gallery-page h1 {
+    font-size: 2.5em;
+    color: #e67e22; /* Couleur d'accentuation */
+}
+
+/* --- Grille des Médias --- */
+
+.media-grid {
+    display: grid;
+    /* Crée une grille auto-ajustable de 3 colonnes (min 300px chacune) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.media-item {
+    position: relative; 
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.media-item:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* CLÉ : Styles pour la balise <video> */
+.media-item .media-video {
+    width: 100%;
+    height: 250px; /* Hauteur fixe pour l'uniformité visuelle */
+    object-fit: cover; /* Assure que la vidéo couvre bien l'espace */
+    display: block;
+}
+
+/* --- Overlay (Titre au survol) --- */
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    background-color: rgba(230, 126, 34, 0.8); /* Fond orange semi-transparent */
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    transform: translateY(100%); /* Masque par défaut */
+    transition: transform 0.3s ease-out;
+}
+
+.media-item:hover .overlay {
+    transform: translateY(0); /* Révèle au survol */
+}
+
+/* --- Appel à l'action YouTube --- */
+
+.youtube-call {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.1em;
+    padding-top: 20px;
+}
+
+.youtube-call a {
+    color: #3498db; /* Utilisation d'une couleur de lien distincte */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.youtube-call a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- Responsive pour Mobile --- */
+
+@media (max-width: 600px) {
+    .media-grid {
+        /* Passe à une seule colonne sur les petits écrans */
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    .media-item .media-video {
+        height: 200px; 
+    }
+}
